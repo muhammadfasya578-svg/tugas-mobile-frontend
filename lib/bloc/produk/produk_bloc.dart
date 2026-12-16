@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../api.dart';
-import '../models/produk.dart';
+import '../../api.dart';
+import '../../models/produk.dart';
 
 part 'produk_event.dart';
 part 'produk_state.dart';

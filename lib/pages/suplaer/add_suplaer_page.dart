@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/suplaer_bloc.dart';
+import '../../bloc/suplaer/suplaer_bloc.dart';
 
-import '../models/suplaer.dart';
-import '../routes/router.dart';
+import '../../models/suplaer.dart';
+import '../../routes/router.dart';
 
 class AddSuplaerPage extends StatefulWidget {
   final Suplaer? item; // null = tambah, ada isi = edit

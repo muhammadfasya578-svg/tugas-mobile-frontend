@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/transaksi_bloc.dart';
-import '../bloc/metode_pembayaran_bloc.dart';
-import '../bloc/produk_bloc.dart';
-import '../models/transaksi.dart';
-import '../routes/router.dart';
+import '../../bloc/transaksi/transaksi_bloc.dart';
+import '../../bloc/metode_pembayaran/metode_pembayaran_bloc.dart';
+import '../../bloc/produk/produk_bloc.dart';
+import '../../models/transaksi.dart';
+import '../../routes/router.dart';
 
 class AddTransaksiPage extends StatefulWidget {
   final Transaksi? item; // null = tambah, ada isi = edit

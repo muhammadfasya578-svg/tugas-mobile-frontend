@@ -1,22 +1,22 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/metode_pembayaran_bloc.dart';
+import '../../bloc/kategori/kategori_bloc.dart';
 
-import '../models/metode_pembayaran.dart';
-import '../routes/router.dart';
+import '../../models/kategori.dart';
+import '../../routes/router.dart';
 
-class DetailMetodePembayaranPage extends StatefulWidget {
-  final MetodePembayaran item;
-  const DetailMetodePembayaranPage({super.key, required this.item});
+class DetailKategoriPage extends StatefulWidget {
+  final Kategori item;
+  const DetailKategoriPage({super.key, required this.item});
 
   @override
-  State<DetailMetodePembayaranPage> createState() => _DetailMetodePembayaranPageState();
+  State<DetailKategoriPage> createState() => _DetailKategoriPageState();
 }
 
-class _DetailMetodePembayaranPageState extends State<DetailMetodePembayaranPage> {
+class _DetailKategoriPageState extends State<DetailKategoriPage> {
   Future<void> confirmDelete(int id) async {
-    final bloc = context.read<MetodePembayaranBloc>();
+    final bloc = context.read<KategoriBloc>();
     final yes = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -33,55 +33,63 @@ class _DetailMetodePembayaranPageState extends State<DetailMetodePembayaranPage>
         ],
       ),
     );
-    if (yes == true) bloc.add(MetodePembayaranEventDelete(id));
+    if (yes == true) bloc.add(KategoriEventDelete(id));
   }
+
   Widget _row(String label, Object? value) => ListTile(
-        title: Text(label),
-        subtitle: Text(value == null || '$value'.isEmpty ? '-' : '$value'),
-      );
+    title: Text(label),
+    subtitle: Text(value == null || '$value'.isEmpty ? '-' : '$value'),
+  );
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<MetodePembayaranBloc, MetodePembayaranState>(
-      
+    return BlocConsumer<KategoriBloc, KategoriState>(
+      // kembali ke daftar kalau datanya sudah dihapus
       listener: (context, state) {
-        if (state is MetodePembayaranStateError) {
+        if (state is KategoriStateError) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(state.message)));
         }
-        if (state is MetodePembayaranStateLoadedList &&
+        if (state is KategoriStateLoadedList &&
             !state.list.any((o) => o.id == widget.item.id) &&
             (ModalRoute.of(context)?.isCurrent ?? false)) {
           context.pop();
         }
       },
-      buildWhen: (_, s) => s is MetodePembayaranStateLoadedList,
+      buildWhen: (_, s) => s is KategoriStateLoadedList,
       builder: (context, state) {
         var item = widget.item;
-        if (state is MetodePembayaranStateLoadedList) {
-          item = state.list.firstWhere((o) => o.id == item.id, orElse: () => item);
+        if (state is KategoriStateLoadedList) {
+          item = state.list.firstWhere(
+            (o) => o.id == item.id,
+            orElse: () => item,
+          );
         }
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Detail Metode Pembayaran'),
+            title: const Text('Detail Kategori'),
             actions: [
-              IconButton(onPressed: () => confirmDelete(item.id!), icon: Icon(Icons.delete)),
+              IconButton(
+                onPressed: () => confirmDelete(item.id!),
+                icon: Icon(Icons.delete),
+              ),
               IconButton(
                 icon: const Icon(Icons.edit),
                 onPressed: () => context.pushNamed(
-                  Routes.metodePembayaranEdit,
+                  Routes.kategoriEdit,
                   pathParameters: {'id': '${item.id}'},
                   extra: item,
                 ),
               ),
             ],
           ),
-          body: ListView(children: [
-            _row('Kode', item.code),
-            _row('Nama metode', item.namaMetode),
-            _row('Nama bank', item.namaBank),
-            _row('No rekening', item.noRekening),
-          ]),
+          body: ListView(
+            children: [
+              _row('Kode', item.code),
+              _row('Nama kategori', item.namaKategori),
+              _row('Deskripsi', item.deskripsi),
+            ],
+          ),
         );
       },
     );

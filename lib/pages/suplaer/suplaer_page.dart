@@ -1,45 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/produk_bloc.dart';
-import '../routes/router.dart';
+import '../../bloc/suplaer/suplaer_bloc.dart';
+import '../../routes/router.dart';
 
-class ProdukPage extends StatefulWidget {
-  const ProdukPage({super.key});
+class SuplaerPage extends StatefulWidget {
+  const SuplaerPage({super.key});
 
   @override
-  State<ProdukPage> createState() => _ProdukPageState();
+  State<SuplaerPage> createState() => _SuplaerPageState();
 }
 
-class _ProdukPageState extends State<ProdukPage> {
+class _SuplaerPageState extends State<SuplaerPage> {
   @override
   void initState() {
     super.initState();
-    context.read<ProdukBloc>().add(ProdukEventLoadList());
+    context.read<SuplaerBloc>().add(SuplaerEventLoadList());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Produk')),
+      appBar: AppBar(title: const Text('Suplaer')),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.pushNamed(Routes.produkAdd),
+        onPressed: () => context.pushNamed(Routes.suplaerAdd),
         child: const Icon(Icons.add),
       ),
-      body: BlocBuilder<ProdukBloc, ProdukState>(
-        buildWhen: (_, s) => s is! ProdukStateSaved,
+      body: BlocBuilder<SuplaerBloc, SuplaerState>(
+        buildWhen: (_, s) => s is! SuplaerStateSaved,
         builder: (context, state) {
-          if (state is ProdukStateLoadedList) {
+          if (state is SuplaerStateLoadedList) {
             if (state.list.isEmpty) return const Center(child: Text('Belum ada data'));
             return ListView.builder(
               itemCount: state.list.length,
               itemBuilder: (context, i) {
                 final item = state.list[i];
                 return ListTile(
-                  title: Text(item.namaProduk ?? ''),
-                  subtitle: Text('Rp${item.harga}'),
+                  title: Text(item.namaSuplaer ?? ''),
+                  subtitle: Text('${item.code} • ${item.noHp ?? '-'}'),
                     onTap: () => context.pushNamed(
-                      Routes.produkDetail,
+                      Routes.suplaerDetail,
                       pathParameters: {'id': '${item.id}'},
                       extra: item,
                     ),
@@ -47,10 +47,10 @@ class _ProdukPageState extends State<ProdukPage> {
               },
             );
           }
-          if (state is ProdukStateError) {
+          if (state is SuplaerStateError) {
             return Center(
               child: TextButton(
-                onPressed: () => context.read<ProdukBloc>().add(ProdukEventLoadList()),
+                onPressed: () => context.read<SuplaerBloc>().add(SuplaerEventLoadList()),
                 child: Text('${state.message}\nKetuk untuk coba lagi', textAlign: TextAlign.center),
               ),
             );

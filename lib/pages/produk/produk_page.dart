@@ -1,45 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/metode_pembayaran_bloc.dart';
-import '../routes/router.dart';
+import '../../bloc/produk/produk_bloc.dart';
+import '../../routes/router.dart';
 
-class MetodePembayaranPage extends StatefulWidget {
-  const MetodePembayaranPage({super.key});
+class ProdukPage extends StatefulWidget {
+  const ProdukPage({super.key});
 
   @override
-  State<MetodePembayaranPage> createState() => _MetodePembayaranPageState();
+  State<ProdukPage> createState() => _ProdukPageState();
 }
 
-class _MetodePembayaranPageState extends State<MetodePembayaranPage> {
+class _ProdukPageState extends State<ProdukPage> {
   @override
   void initState() {
     super.initState();
-    context.read<MetodePembayaranBloc>().add(MetodePembayaranEventLoadList());
+    context.read<ProdukBloc>().add(ProdukEventLoadList());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Metode Pembayaran')),
+      appBar: AppBar(title: const Text('Produk')),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.pushNamed(Routes.metodePembayaranAdd),
+        onPressed: () => context.pushNamed(Routes.produkAdd),
         child: const Icon(Icons.add),
       ),
-      body: BlocBuilder<MetodePembayaranBloc, MetodePembayaranState>(
-        buildWhen: (_, s) => s is! MetodePembayaranStateSaved,
+      body: BlocBuilder<ProdukBloc, ProdukState>(
+        buildWhen: (_, s) => s is! ProdukStateSaved,
         builder: (context, state) {
-          if (state is MetodePembayaranStateLoadedList) {
+          if (state is ProdukStateLoadedList) {
             if (state.list.isEmpty) return const Center(child: Text('Belum ada data'));
             return ListView.builder(
               itemCount: state.list.length,
               itemBuilder: (context, i) {
                 final item = state.list[i];
                 return ListTile(
-                  title: Text(item.namaMetode ?? ''),
-                  subtitle: Text('${item.code} • ${item.namaBank ?? '-'} ${item.noRekening ?? ''}'),
+                  title: Text(item.namaProduk ?? ''),
+                  subtitle: Text('Rp${item.harga}'),
                     onTap: () => context.pushNamed(
-                      Routes.metodePembayaranDetail,
+                      Routes.produkDetail,
                       pathParameters: {'id': '${item.id}'},
                       extra: item,
                     ),
@@ -47,10 +47,10 @@ class _MetodePembayaranPageState extends State<MetodePembayaranPage> {
               },
             );
           }
-          if (state is MetodePembayaranStateError) {
+          if (state is ProdukStateError) {
             return Center(
               child: TextButton(
-                onPressed: () => context.read<MetodePembayaranBloc>().add(MetodePembayaranEventLoadList()),
+                onPressed: () => context.read<ProdukBloc>().add(ProdukEventLoadList()),
                 child: Text('${state.message}\nKetuk untuk coba lagi', textAlign: TextAlign.center),
               ),
             );

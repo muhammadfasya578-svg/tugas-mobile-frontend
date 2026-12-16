@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/kategori_bloc.dart';
+import '../../bloc/kategori/kategori_bloc.dart';
 
-import '../models/kategori.dart';
-import '../routes/router.dart';
+import '../../models/kategori.dart';
+import '../../routes/router.dart';
 
 class AddKategoriPage extends StatefulWidget {
   final Kategori? item; // null = tambah, ada isi = edit

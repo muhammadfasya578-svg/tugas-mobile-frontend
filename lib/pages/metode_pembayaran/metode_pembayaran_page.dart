@@ -1,45 +1,45 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/suplaer_bloc.dart';
-import '../routes/router.dart';
+import '../../bloc/metode_pembayaran/metode_pembayaran_bloc.dart';
+import '../../routes/router.dart';
 
-class SuplaerPage extends StatefulWidget {
-  const SuplaerPage({super.key});
+class MetodePembayaranPage extends StatefulWidget {
+  const MetodePembayaranPage({super.key});
 
   @override
-  State<SuplaerPage> createState() => _SuplaerPageState();
+  State<MetodePembayaranPage> createState() => _MetodePembayaranPageState();
 }
 
-class _SuplaerPageState extends State<SuplaerPage> {
+class _MetodePembayaranPageState extends State<MetodePembayaranPage> {
   @override
   void initState() {
     super.initState();
-    context.read<SuplaerBloc>().add(SuplaerEventLoadList());
+    context.read<MetodePembayaranBloc>().add(MetodePembayaranEventLoadList());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Suplaer')),
+      appBar: AppBar(title: const Text('Metode Pembayaran')),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.pushNamed(Routes.suplaerAdd),
+        onPressed: () => context.pushNamed(Routes.metodePembayaranAdd),
         child: const Icon(Icons.add),
       ),
-      body: BlocBuilder<SuplaerBloc, SuplaerState>(
-        buildWhen: (_, s) => s is! SuplaerStateSaved,
+      body: BlocBuilder<MetodePembayaranBloc, MetodePembayaranState>(
+        buildWhen: (_, s) => s is! MetodePembayaranStateSaved,
         builder: (context, state) {
-          if (state is SuplaerStateLoadedList) {
+          if (state is MetodePembayaranStateLoadedList) {
             if (state.list.isEmpty) return const Center(child: Text('Belum ada data'));
             return ListView.builder(
               itemCount: state.list.length,
               itemBuilder: (context, i) {
                 final item = state.list[i];
                 return ListTile(
-                  title: Text(item.namaSuplaer ?? ''),
-                  subtitle: Text('${item.code} • ${item.noHp ?? '-'}'),
+                  title: Text(item.namaMetode ?? ''),
+                  subtitle: Text('${item.code} • ${item.namaBank ?? '-'} ${item.noRekening ?? ''}'),
                     onTap: () => context.pushNamed(
-                      Routes.suplaerDetail,
+                      Routes.metodePembayaranDetail,
                       pathParameters: {'id': '${item.id}'},
                       extra: item,
                     ),
@@ -47,10 +47,10 @@ class _SuplaerPageState extends State<SuplaerPage> {
               },
             );
           }
-          if (state is SuplaerStateError) {
+          if (state is MetodePembayaranStateError) {
             return Center(
               child: TextButton(
-                onPressed: () => context.read<SuplaerBloc>().add(SuplaerEventLoadList()),
+                onPressed: () => context.read<MetodePembayaranBloc>().add(MetodePembayaranEventLoadList()),
                 child: Text('${state.message}\nKetuk untuk coba lagi', textAlign: TextAlign.center),
               ),
             );

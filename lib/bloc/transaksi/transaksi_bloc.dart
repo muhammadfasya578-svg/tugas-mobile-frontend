@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../api.dart';
-import '../models/transaksi.dart';
+import '../../api.dart';
+import '../../models/transaksi.dart';
 
 part 'transaksi_event.dart';
 part 'transaksi_state.dart';

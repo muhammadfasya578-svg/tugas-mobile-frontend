@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../api.dart';
-import '../models/kategori.dart';
+import '../../api.dart';
+import '../../models/kategori.dart';
 
 part 'kategori_event.dart';
 part 'kategori_state.dart';

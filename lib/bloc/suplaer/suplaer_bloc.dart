@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../api.dart';
-import '../models/suplaer.dart';
+import '../../api.dart';
+import '../../models/suplaer.dart';
 
 part 'suplaer_event.dart';
 part 'suplaer_state.dart';

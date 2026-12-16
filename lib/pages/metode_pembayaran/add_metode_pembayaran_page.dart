@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/metode_pembayaran_bloc.dart';
+import '../../bloc/metode_pembayaran/metode_pembayaran_bloc.dart';
 
-import '../models/metode_pembayaran.dart';
-import '../routes/router.dart';
+import '../../models/metode_pembayaran.dart';
+import '../../routes/router.dart';
 
 class AddMetodePembayaranPage extends StatefulWidget {
   final MetodePembayaran? item; // null = tambah, ada isi = edit

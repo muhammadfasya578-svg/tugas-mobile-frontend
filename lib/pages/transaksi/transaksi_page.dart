@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/transaksi_bloc.dart';
-import '../routes/router.dart';
+import '../../bloc/transaksi/transaksi_bloc.dart';
+import '../../routes/router.dart';
 
 class TransaksiPage extends StatefulWidget {
   const TransaksiPage({super.key});

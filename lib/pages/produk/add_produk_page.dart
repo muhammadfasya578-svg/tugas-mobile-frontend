@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../bloc/produk_bloc.dart';
-import '../bloc/kategori_bloc.dart';
-import '../bloc/suplaer_bloc.dart';
-import '../models/produk.dart';
-import '../routes/router.dart';
+import '../../bloc/produk/produk_bloc.dart';
+import '../../bloc/kategori/kategori_bloc.dart';
+import '../../bloc/suplaer/suplaer_bloc.dart';
+import '../../models/produk.dart';
+import '../../routes/router.dart';
 
 class AddProdukPage extends StatefulWidget {
   final Produk? item; // null = tambah, ada isi = edit
