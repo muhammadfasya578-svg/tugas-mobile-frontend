@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'bloc/kategori/kategori_bloc.dart';
 import 'bloc/metode_pembayaran/metode_pembayaran_bloc.dart';
+import 'bloc/pelanggan/pelanggan_bloc.dart';
 import 'bloc/produk/produk_bloc.dart';
 import 'bloc/suplaer/suplaer_bloc.dart';
 import 'bloc/transaksi/transaksi_bloc.dart';
@@ -26,9 +27,14 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => SuplaerBloc()),
         BlocProvider(create: (_) => ProdukBloc()),
         BlocProvider(create: (_) => MetodePembayaranBloc()),
+        BlocProvider(create: (_) => PelangganBloc()),
         BlocProvider(create: (_) => TransaksiBloc()),
       ],
-      child: MaterialApp.router(title: 'Kasir Notes', routerConfig: router,debugShowCheckedModeBanner: false,),
+      child: MaterialApp.router(
+        title: 'Kasir Notes',
+        routerConfig: router,
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

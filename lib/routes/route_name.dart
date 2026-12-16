@@ -20,5 +20,9 @@ abstract class Routes {
   static const suplaerEdit = 'suplaerEdit';
   static const produkEdit = 'produkEdit';
   static const metodePembayaranEdit = 'metodePembayaranEdit';
+  static const pelanggan = 'pelanggan';
+  static const pelangganAdd = 'pelangganAdd';
+  static const pelangganDetail = 'pelangganDetail';
+  static const pelangganEdit = 'pelangganEdit';
   static const transaksiDetail = 'transaksiDetail';
 }

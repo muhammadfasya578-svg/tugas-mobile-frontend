@@ -2,10 +2,14 @@ import 'package:go_router/go_router.dart';
 
 import '../models/kategori.dart';
 import '../models/metode_pembayaran.dart';
+import '../models/pelanggan.dart';
 import '../models/produk.dart';
 import '../models/suplaer.dart';
 import '../pages/kategori/add_kategori_page.dart';
 import '../pages/metode_pembayaran/add_metode_pembayaran_page.dart';
+import '../pages/pelanggan/add_pelanggan_page.dart';
+import '../pages/pelanggan/detail_pelanggan_page.dart';
+import '../pages/pelanggan/pelanggan_page.dart';
 import '../pages/produk/add_produk_page.dart';
 import '../pages/suplaer/add_suplaer_page.dart';
 import '../pages/transaksi/add_transaksi_page.dart';
@@ -22,7 +26,6 @@ import '../models/transaksi.dart';
 import '../pages/transaksi/detail_transaksi_page.dart';
 import '../pages/error.dart';
 import '../pages/home_page.dart';
-
 export 'package:go_router/go_router.dart';
 
 part 'route_name.dart';
@@ -145,6 +148,30 @@ final router = GoRouter(
               path: ':id',
               name: Routes.transaksiDetail,
               builder: (context, state) => DetailTransaksiPage(item: state.extra as Transaksi),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: 'pelanggan',
+          name: Routes.pelanggan,
+          builder: (context, state) => const PelangganPage(),
+          routes: [
+            GoRoute(
+              path: 'tambah',
+              name: Routes.pelangganAdd,
+              builder: (context, state) => const AddPelangganPage(),
+            ),
+            GoRoute(
+              path: ':id',
+              name: Routes.pelangganDetail,
+              builder: (context, state) => DetailPelangganPage(item: state.extra as Pelanggan),
+              routes: [
+                GoRoute(
+                  path: 'edit',
+                  name: Routes.pelangganEdit,
+                  builder: (context, state) => AddPelangganPage(item: state.extra as Pelanggan),
+                ),
+              ],
             ),
           ],
         ),

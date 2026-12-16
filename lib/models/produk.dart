@@ -6,8 +6,20 @@ class Produk {
   int? harga;
   int? kategoriId;
   int? suplaerId;
+  String? kategoriName;
+  String? suplaerName;
 
-  Produk({this.id, this.code, this.namaProduk, this.deskripsi, this.harga, this.kategoriId, this.suplaerId, });
+  Produk({
+    this.id,
+    this.code,
+    this.namaProduk,
+    this.deskripsi,
+    this.harga,
+    this.kategoriId,
+    this.suplaerId,
+    this.kategoriName,
+    this.suplaerName,
+  });
 
   factory Produk.fromJson(Map<String, dynamic> json) => Produk(
         id: num.tryParse('${json['id']}')?.toInt(),
@@ -17,6 +29,8 @@ class Produk {
         harga: num.tryParse('${json['harga']}')?.toInt(),
         kategoriId: num.tryParse('${json['kategori_id']}')?.toInt(),
         suplaerId: num.tryParse('${json['suplaer_id']}')?.toInt(),
+        kategoriName: json['kategori']?['nama_kategori']?.toString(),
+        suplaerName: json['suplaer']?['nama_suplaer']?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
