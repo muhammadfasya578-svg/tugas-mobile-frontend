@@ -16,13 +16,11 @@ class AddKategoriPage extends StatefulWidget {
 
 class _AddKategoriPageState extends State<AddKategoriPage> {
   final formKey = GlobalKey<FormState>();
-  late final code = TextEditingController(text: '${widget.item?.code ?? ''}');
   late final namaKategori = TextEditingController(text: '${widget.item?.namaKategori ?? ''}');
   late final deskripsi = TextEditingController(text: '${widget.item?.deskripsi ?? ''}');
 
   @override
   void dispose() {
-    code.dispose();
     namaKategori.dispose();
     deskripsi.dispose();
     super.dispose();
@@ -32,7 +30,7 @@ class _AddKategoriPageState extends State<AddKategoriPage> {
     if (!formKey.currentState!.validate()) return;
     final data = Kategori(
       id: widget.item?.id,
-      code: code.text.trim(),
+      code: widget.item?.code,
       namaKategori: namaKategori.text.trim(),
       deskripsi: deskripsi.text.trim().isEmpty ? null : deskripsi.text.trim(),
     );
@@ -69,7 +67,6 @@ class _AddKategoriPageState extends State<AddKategoriPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              TextFormField(controller: code, decoration: const InputDecoration(labelText: 'Kode'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: namaKategori, decoration: const InputDecoration(labelText: 'Nama kategori'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: deskripsi, decoration: const InputDecoration(labelText: 'Deskripsi')),
               const SizedBox(height: 16),

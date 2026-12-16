@@ -16,7 +16,7 @@ class MetodePembayaran {
       );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
+        if (code != null) 'code': code,
         'nama_metode': namaMetode,
         'nama_bank': namaBank,
         'no_rekening': noRekening,

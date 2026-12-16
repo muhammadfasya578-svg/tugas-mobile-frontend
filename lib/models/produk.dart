@@ -20,7 +20,7 @@ class Produk {
       );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
+        if (code != null) 'code': code,
         'nama_produk': namaProduk,
         'deskripsi': deskripsi,
         'harga': harga,

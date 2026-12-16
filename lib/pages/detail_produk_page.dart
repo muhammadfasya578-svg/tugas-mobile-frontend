@@ -16,6 +16,26 @@ class DetailProdukPage extends StatefulWidget {
 }
 
 class _DetailProdukPageState extends State<DetailProdukPage> {
+  Future<void> confirmDelete(int id) async {
+    final bloc = context.read<ProdukBloc>();
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Hapus data ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) bloc.add(ProdukEventDelete(id));
+  }
   @override
   void initState() {
     super.initState();
@@ -33,6 +53,10 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
     return BlocConsumer<ProdukBloc, ProdukState>(
       // kembali ke daftar kalau datanya sudah dihapus
       listener: (context, state) {
+        if (state is ProdukStateError) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.message)));
+        }
         if (state is ProdukStateLoadedList &&
             !state.list.any((o) => o.id == widget.item.id) &&
             (ModalRoute.of(context)?.isCurrent ?? false)) {
@@ -49,6 +73,7 @@ class _DetailProdukPageState extends State<DetailProdukPage> {
           appBar: AppBar(
             title: const Text('Detail Produk'),
             actions: [
+              IconButton(onPressed: () => confirmDelete(item.id!), icon: Icon(Icons.delete)),
               IconButton(
                 icon: const Icon(Icons.edit),
                 onPressed: () => context.pushNamed(

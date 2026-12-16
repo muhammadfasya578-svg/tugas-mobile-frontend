@@ -16,7 +16,6 @@ class AddSuplaerPage extends StatefulWidget {
 
 class _AddSuplaerPageState extends State<AddSuplaerPage> {
   final formKey = GlobalKey<FormState>();
-  late final code = TextEditingController(text: '${widget.item?.code ?? ''}');
   late final namaSuplaer = TextEditingController(text: '${widget.item?.namaSuplaer ?? ''}');
   late final noHp = TextEditingController(text: '${widget.item?.noHp ?? ''}');
   late final email = TextEditingController(text: '${widget.item?.email ?? ''}');
@@ -24,7 +23,6 @@ class _AddSuplaerPageState extends State<AddSuplaerPage> {
 
   @override
   void dispose() {
-    code.dispose();
     namaSuplaer.dispose();
     noHp.dispose();
     email.dispose();
@@ -36,7 +34,7 @@ class _AddSuplaerPageState extends State<AddSuplaerPage> {
     if (!formKey.currentState!.validate()) return;
     final data = Suplaer(
       id: widget.item?.id,
-      code: code.text.trim(),
+      code: widget.item?.code,
       namaSuplaer: namaSuplaer.text.trim(),
       noHp: noHp.text.trim().isEmpty ? null : noHp.text.trim(),
       email: email.text.trim().isEmpty ? null : email.text.trim(),
@@ -75,7 +73,6 @@ class _AddSuplaerPageState extends State<AddSuplaerPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              TextFormField(controller: code, decoration: const InputDecoration(labelText: 'Kode'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: namaSuplaer, decoration: const InputDecoration(labelText: 'Nama suplaer'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: noHp, decoration: const InputDecoration(labelText: 'No HP')),
               TextFormField(controller: email, decoration: const InputDecoration(labelText: 'Email')),

@@ -15,6 +15,26 @@ class DetailSuplaerPage extends StatefulWidget {
 }
 
 class _DetailSuplaerPageState extends State<DetailSuplaerPage> {
+  Future<void> confirmDelete(int id) async {
+    final bloc = context.read<SuplaerBloc>();
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Hapus data ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) bloc.add(SuplaerEventDelete(id));
+  }
   Widget _row(String label, Object? value) => ListTile(
         title: Text(label),
         subtitle: Text(value == null || '$value'.isEmpty ? '-' : '$value'),
@@ -25,6 +45,10 @@ class _DetailSuplaerPageState extends State<DetailSuplaerPage> {
     return BlocConsumer<SuplaerBloc, SuplaerState>(
       // kembali ke daftar kalau datanya sudah dihapus
       listener: (context, state) {
+        if (state is SuplaerStateError) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.message)));
+        }
         if (state is SuplaerStateLoadedList &&
             !state.list.any((o) => o.id == widget.item.id) &&
             (ModalRoute.of(context)?.isCurrent ?? false)) {
@@ -41,6 +65,7 @@ class _DetailSuplaerPageState extends State<DetailSuplaerPage> {
           appBar: AppBar(
             title: const Text('Detail Suplaer'),
             actions: [
+              IconButton(onPressed: () =>  confirmDelete(item.id!), icon: Icon(Icons.delete)),
               IconButton(
                 icon: const Icon(Icons.edit),
                 onPressed: () => context.pushNamed(

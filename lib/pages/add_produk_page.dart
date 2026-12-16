@@ -17,7 +17,6 @@ class AddProdukPage extends StatefulWidget {
 
 class _AddProdukPageState extends State<AddProdukPage> {
   final formKey = GlobalKey<FormState>();
-  late final code = TextEditingController(text: '${widget.item?.code ?? ''}');
   late final namaProduk = TextEditingController(text: '${widget.item?.namaProduk ?? ''}');
   late final deskripsi = TextEditingController(text: '${widget.item?.deskripsi ?? ''}');
   late final harga = TextEditingController(text: '${widget.item?.harga ?? ''}');
@@ -33,7 +32,6 @@ class _AddProdukPageState extends State<AddProdukPage> {
 
   @override
   void dispose() {
-    code.dispose();
     namaProduk.dispose();
     deskripsi.dispose();
     harga.dispose();
@@ -44,7 +42,7 @@ class _AddProdukPageState extends State<AddProdukPage> {
     if (!formKey.currentState!.validate()) return;
     final data = Produk(
       id: widget.item?.id,
-      code: code.text.trim(),
+      code: widget.item?.code,
       namaProduk: namaProduk.text.trim(),
       deskripsi: deskripsi.text.trim().isEmpty ? null : deskripsi.text.trim(),
       harga: int.tryParse(harga.text) ?? 0,
@@ -84,7 +82,6 @@ class _AddProdukPageState extends State<AddProdukPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              TextFormField(controller: code, decoration: const InputDecoration(labelText: 'Kode'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: namaProduk, decoration: const InputDecoration(labelText: 'Nama produk'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: deskripsi, decoration: const InputDecoration(labelText: 'Deskripsi')),
               TextFormField(controller: harga, decoration: const InputDecoration(labelText: 'Harga'), keyboardType: TextInputType.number, validator: (v) { if (v!.isEmpty) return 'Wajib diisi'; return int.tryParse(v) == null ? 'Harus angka' : null; }),

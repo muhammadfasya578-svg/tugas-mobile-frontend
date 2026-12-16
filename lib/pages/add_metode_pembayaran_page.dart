@@ -16,14 +16,12 @@ class AddMetodePembayaranPage extends StatefulWidget {
 
 class _AddMetodePembayaranPageState extends State<AddMetodePembayaranPage> {
   final formKey = GlobalKey<FormState>();
-  late final code = TextEditingController(text: '${widget.item?.code ?? ''}');
   late final namaMetode = TextEditingController(text: '${widget.item?.namaMetode ?? ''}');
   late final namaBank = TextEditingController(text: '${widget.item?.namaBank ?? ''}');
   late final noRekening = TextEditingController(text: '${widget.item?.noRekening ?? ''}');
 
   @override
   void dispose() {
-    code.dispose();
     namaMetode.dispose();
     namaBank.dispose();
     noRekening.dispose();
@@ -34,7 +32,7 @@ class _AddMetodePembayaranPageState extends State<AddMetodePembayaranPage> {
     if (!formKey.currentState!.validate()) return;
     final data = MetodePembayaran(
       id: widget.item?.id,
-      code: code.text.trim(),
+      code: widget.item?.code,
       namaMetode: namaMetode.text.trim(),
       namaBank: namaBank.text.trim().isEmpty ? null : namaBank.text.trim(),
       noRekening: noRekening.text.trim().isEmpty ? null : noRekening.text.trim(),
@@ -72,7 +70,6 @@ class _AddMetodePembayaranPageState extends State<AddMetodePembayaranPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(children: [
-              TextFormField(controller: code, decoration: const InputDecoration(labelText: 'Kode'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: namaMetode, decoration: const InputDecoration(labelText: 'Nama metode'), validator: (v) => v!.trim().isEmpty ? 'Wajib diisi' : null),
               TextFormField(controller: namaBank, decoration: const InputDecoration(labelText: 'Nama bank')),
               TextFormField(controller: noRekening, decoration: const InputDecoration(labelText: 'No rekening')),

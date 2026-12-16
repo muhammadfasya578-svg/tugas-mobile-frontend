@@ -14,7 +14,7 @@ class Kategori {
       );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
+        if (code != null) 'code': code,
         'nama_kategori': namaKategori,
         'deskripsi': deskripsi,
       };

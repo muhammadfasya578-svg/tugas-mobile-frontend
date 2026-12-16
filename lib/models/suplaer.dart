@@ -18,7 +18,7 @@ class Suplaer {
       );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
+        if (code != null) 'code': code,
         'nama_suplaer': namaSuplaer,
         'no_hp': noHp,
         'email': email,

@@ -15,6 +15,26 @@ class DetailMetodePembayaranPage extends StatefulWidget {
 }
 
 class _DetailMetodePembayaranPageState extends State<DetailMetodePembayaranPage> {
+  Future<void> confirmDelete(int id) async {
+    final bloc = context.read<MetodePembayaranBloc>();
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Hapus data ini?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) bloc.add(MetodePembayaranEventDelete(id));
+  }
   Widget _row(String label, Object? value) => ListTile(
         title: Text(label),
         subtitle: Text(value == null || '$value'.isEmpty ? '-' : '$value'),
@@ -23,8 +43,12 @@ class _DetailMetodePembayaranPageState extends State<DetailMetodePembayaranPage>
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<MetodePembayaranBloc, MetodePembayaranState>(
-      // kembali ke daftar kalau datanya sudah dihapus
+      
       listener: (context, state) {
+        if (state is MetodePembayaranStateError) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.message)));
+        }
         if (state is MetodePembayaranStateLoadedList &&
             !state.list.any((o) => o.id == widget.item.id) &&
             (ModalRoute.of(context)?.isCurrent ?? false)) {
@@ -41,6 +65,7 @@ class _DetailMetodePembayaranPageState extends State<DetailMetodePembayaranPage>
           appBar: AppBar(
             title: const Text('Detail Metode Pembayaran'),
             actions: [
+              IconButton(onPressed: () => confirmDelete(item.id!), icon: Icon(Icons.delete)),
               IconButton(
                 icon: const Icon(Icons.edit),
                 onPressed: () => context.pushNamed(
