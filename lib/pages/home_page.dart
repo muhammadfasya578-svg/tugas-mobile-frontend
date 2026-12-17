@@ -54,12 +54,25 @@ class _HomePageState extends State<HomePage> {
     final suplaerState = context.watch<SuplaerBloc>().state;
     final metodeState = context.watch<MetodePembayaranBloc>().state;
 
-    final transaksiList = transaksiState is TransaksiStateLoadedList ? transaksiState.list : <Transaksi>[];
-    final totalPenjualan = transaksiList.fold<int>(0, (sum, t) => sum + (t.totalHarga ?? 0));
-    final produkCount = produkState is ProdukStateLoadedList ? produkState.list.length : 0;
-    final kategoriCount = kategoriState is KategoriStateLoadedList ? kategoriState.list.length : 0;
-    final suplaerCount = suplaerState is SuplaerStateLoadedList ? suplaerState.list.length : 0;
-    final metodeCount = metodeState is MetodePembayaranStateLoadedList ? metodeState.list.length : 0;
+    final transaksiList = transaksiState is TransaksiStateLoadedList
+        ? transaksiState.list
+        : <Transaksi>[];
+    final totalPenjualan = transaksiList.fold<int>(
+      0,
+      (sum, t) => sum + (t.totalHarga ?? 0),
+    );
+    final produkCount = produkState is ProdukStateLoadedList
+        ? produkState.list.length
+        : 0;
+    final kategoriCount = kategoriState is KategoriStateLoadedList
+        ? kategoriState.list.length
+        : 0;
+    final suplaerCount = suplaerState is SuplaerStateLoadedList
+        ? suplaerState.list.length
+        : 0;
+    final metodeCount = metodeState is MetodePembayaranStateLoadedList
+        ? metodeState.list.length
+        : 0;
 
     return MainLayout(
       currentRoute: Routes.home,
@@ -98,7 +111,7 @@ class _HomePageState extends State<HomePage> {
                     children: [
                       TextButton(
                         onPressed: () => context.goNamed(Routes.transaksi),
-                        child: const Text('Lihat Semua'),
+                        child: const Text('Lihat Semua',style: TextStyle(color: Color(0xFF0F2A4A)),),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
@@ -106,8 +119,13 @@ class _HomePageState extends State<HomePage> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: _btnBlue,
                           foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(6),
+                          ),
                         ),
                         child: const Text(
                           '+ Tambah Transaksi',
@@ -136,18 +154,17 @@ class _HomePageState extends State<HomePage> {
     required int metodeCount,
   }) {
     Widget divider() => const VerticalDivider(
-          width: 1,
-          thickness: 1,
-          indent: 20,
-          endIndent: 20,
-          color: _line,
-        );
+      width: 1,
+      thickness: 1,
+      indent: 20,
+      endIndent: 20,
+      color: _line,
+    );
 
     final highlightCard = Container(
       color: const Color(0xFFE8EFFD),
       child: Row(
         children: [
-          Container(width: 4, color: _blue),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(20),
@@ -165,7 +182,10 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text('$transaksiCount transaksi tercatat', style: const TextStyle(color: _blue)),
+                  Text(
+                    '$transaksiCount transaksi tercatat',
+                    style: const TextStyle(color: _blue),
+                  ),
                 ],
               ),
             ),
@@ -263,7 +283,10 @@ class _HomePageState extends State<HomePage> {
   Widget _buildRecentTransactions(TransaksiState state, List<Transaksi> list) {
     if (state is TransaksiStateLoading || state is TransaksiStateInitial) {
       return const Center(
-        child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()),
+        child: Padding(
+          padding: EdgeInsets.all(40),
+          child: CircularProgressIndicator(),
+        ),
       );
     }
     if (state is TransaksiStateError) {
@@ -274,8 +297,12 @@ class _HomePageState extends State<HomePage> {
           padding: const EdgeInsets.all(32),
           child: Center(
             child: TextButton(
-              onPressed: () => context.read<TransaksiBloc>().add(TransaksiEventLoadList()),
-              child: Text('${state.message}\nKetuk untuk coba lagi', textAlign: TextAlign.center),
+              onPressed: () =>
+                  context.read<TransaksiBloc>().add(TransaksiEventLoadList()),
+              child: Text(
+                '${state.message}\nKetuk untuk coba lagi',
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ),
@@ -283,10 +310,21 @@ class _HomePageState extends State<HomePage> {
     }
 
     final recent = list.take(5).toList();
-    const headStyle = TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: _navy);
+    const headStyle = TextStyle(
+      fontWeight: FontWeight.bold,
+      fontSize: 13,
+      color: _navy,
+    );
 
-    Widget cell(Widget child, int flex, {Alignment align = Alignment.centerLeft}) {
-      return Expanded(flex: flex, child: Align(alignment: align, child: child));
+    Widget cell(
+      Widget child,
+      int flex, {
+      Alignment align = Alignment.centerLeft,
+    }) {
+      return Expanded(
+        flex: flex,
+        child: Align(alignment: align, child: child),
+      );
     }
 
     return LayoutBuilder(
@@ -304,50 +342,97 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   Container(
                     color: _headerBg,
-                    padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 26,
+                      vertical: 18,
+                    ),
                     child: Row(
                       children: [
                         cell(const Text('Kode', style: headStyle), 3),
                         cell(const Text('Produk', style: headStyle), 3),
-                        cell(const Text('Jumlah', style: headStyle), 1, align: Alignment.centerRight),
-                        cell(const Text('Total', style: headStyle), 2, align: Alignment.centerRight),
-                        cell(const Text('Dibayar', style: headStyle), 2, align: Alignment.centerRight),
+                        cell(
+                          const Text('Jumlah', style: headStyle),
+                          1,
+                          align: Alignment.centerRight,
+                        ),
+                        cell(
+                          const Text('Total', style: headStyle),
+                          2,
+                          align: Alignment.centerRight,
+                        ),
+                        cell(
+                          const Text('Dibayar', style: headStyle),
+                          2,
+                          align: Alignment.centerRight,
+                        ),
+                        cell(
+                          const Text('Aksi', style: headStyle),
+                          2,
+                          align: Alignment.centerRight,
+                        ),
                       ],
                     ),
                   ),
                   for (final item in recent)
-                    InkWell(
-                      onTap: () => context.pushNamed(
-                        Routes.transaksiDetail,
-                        pathParameters: {'id': '${item.id}'},
-                        extra: item,
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 26,
+                        vertical: 8,
                       ),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
-                        decoration: const BoxDecoration(
-                          border: Border(bottom: BorderSide(color: _line)),
-                        ),
-                        child: Row(
-                          children: [
-                            cell(
-                              Text(
-                                item.code ?? '-',
-                                style: const TextStyle(fontWeight: FontWeight.bold, color: _navy),
+                      decoration: const BoxDecoration(
+                        border: Border(bottom: BorderSide(color: _line)),
+                      ),
+                      child: Row(
+                        children: [
+                          cell(
+                            Text(
+                              item.code ?? '-',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: _navy,
                               ),
-                              3,
                             ),
-                            cell(Text(item.productName ?? '-'), 3),
-                            cell(Text('${item.jumlah ?? 0}'), 1, align: Alignment.centerRight),
-                            cell(Text(_rp(item.totalHarga)), 2, align: Alignment.centerRight),
-                            cell(Text(_rp(item.dibayar)), 2, align: Alignment.centerRight),
-                          ],
-                        ),
+                            3,
+                          ),
+                          cell(Text(item.productName ?? '-'), 3),
+                          cell(
+                            Text('${item.jumlah ?? 0}'),
+                            1,
+                            align: Alignment.centerRight,
+                          ),
+                          cell(
+                            Text(_rp(item.totalHarga)),
+                            2,
+                            align: Alignment.centerRight,
+                          ),
+                          cell(
+                            Text(_rp(item.dibayar)),
+                            2,
+                            align: Alignment.centerRight,
+                          ),
+                          cell(
+                            IconButton(
+                              onPressed: () => context.pushNamed(
+                                Routes.transaksiDetail,
+                                pathParameters: {'id': '${item.id}'},
+                                extra: item,
+                              ),
+                              icon: Icon(Icons.visibility_outlined),
+                            ),
+                            2,
+                            align: Alignment.centerRight,
+                          ),
+                        ],
                       ),
                     ),
+
                   if (recent.isEmpty)
                     const Padding(
                       padding: EdgeInsets.all(30),
-                      child: Text('Belum ada transaksi', style: TextStyle(color: Colors.black54)),
+                      child: Text(
+                        'Belum ada transaksi',
+                        style: TextStyle(color: Colors.black54),
+                      ),
                     ),
                 ],
               ),

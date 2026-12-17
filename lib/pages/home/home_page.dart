@@ -135,7 +135,7 @@ class _HomeViewState extends State<HomeView> {
                 color: const Color(0xFFE8EFFD),
                 child: Row(
                   children: [
-                    Container(width: 4, color: _blue),
+                    
                     const Expanded(
                       child: Padding(
                         padding: EdgeInsets.all(20),

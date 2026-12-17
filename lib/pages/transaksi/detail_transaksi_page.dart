@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tugas_mobile/bloc/pelanggan/pelanggan_bloc.dart';
+import 'package:tugas_mobile/models/pelanggan.dart';
 
 import '../../bloc/metode_pembayaran/metode_pembayaran_bloc.dart';
 import '../../bloc/produk/produk_bloc.dart';
@@ -40,21 +42,34 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
   }
 
   Widget _baris(String label, Object? value) {
-    final teks = value == null || '$value'.trim().isEmpty ? '-' : '$value'.trim();
+    final teks = value == null || '$value'.trim().isEmpty
+        ? '-'
+        : '$value'.trim();
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: _line))),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: _line)),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             flex: 2,
-            child: Text(label, style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w500)),
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: Colors.black54,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(
             flex: 3,
-            child: Text(teks, style: const TextStyle(color: _navy, fontWeight: FontWeight.w600)),
+            child: Text(
+              teks,
+              style: const TextStyle(color: _navy, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
@@ -63,6 +78,7 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
 
   @override
   Widget build(BuildContext context) {
+    final pelangganState = context.watch<PelangganBloc>().state;
     final produkState = context.watch<ProdukBloc>().state;
     final metodeState = context.watch<MetodePembayaranBloc>().state;
 
@@ -80,14 +96,34 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
         builder: (context, state) {
           var item = widget.item;
           if (state is TransaksiStateLoadedList) {
-            item = state.list.firstWhere((o) => o.id == item.id, orElse: () => item);
+            item = state.list.firstWhere(
+              (o) => o.id == item.id,
+              orElse: () => item,
+            );
           }
-
+          final pelangganName = pelangganState is PelangganStateLoadedList
+              ? pelangganState.list
+                    .where((o) => o.id == item.pelangganId)
+                    .firstOrNull
+                    ?.namaPelanggan
+              : item.pelangganName;
+          final hargaProduk = produkState is ProdukStateLoadedList
+              ? produkState.list
+                    .where((o) => o.id == item.produkId)
+                    .firstOrNull
+                    ?.harga
+              : item.hargaProduk;
           final produkName = produkState is ProdukStateLoadedList
-              ? produkState.list.where((o) => o.id == item.produkId).firstOrNull?.namaProduk
+              ? produkState.list
+                    .where((o) => o.id == item.produkId)
+                    .firstOrNull
+                    ?.namaProduk
               : item.productName;
           final metodeName = metodeState is MetodePembayaranStateLoadedList
-              ? metodeState.list.where((o) => o.id == item.metodePembayaranId).firstOrNull?.namaMetode
+              ? metodeState.list
+                    .where((o) => o.id == item.metodePembayaranId)
+                    .firstOrNull
+                    ?.namaMetode
               : null;
 
           return SingleChildScrollView(
@@ -105,7 +141,10 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
                     children: [
                       Container(
                         color: const Color(0xFFF1F4F9),
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 14,
+                        ),
                         child: Row(
                           children: [
                             IconButton(
@@ -117,14 +156,20 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
                             const Expanded(
                               child: Text(
                                 'Detail Transaksi',
-                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _navy),
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: _navy,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                       _baris('Kode', item.code),
+                      _baris('pelanggan', pelangganName),
                       _baris('Produk', produkName),
+                      _baris('Harga satuan produk', _rp(hargaProduk)),
                       _baris('Pembayaran', metodeName),
                       _baris('Jumlah', item.jumlah),
                       _baris('Uang dibayar', _rp(item.dibayar)),
@@ -141,8 +186,13 @@ class _DetailTransaksiPageState extends State<DetailTransaksiPage> {
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: _navy,
                                 side: const BorderSide(color: _line),
-                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 16,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
                               ),
                               child: const Text('Kembali'),
                             ),

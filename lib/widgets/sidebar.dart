@@ -64,6 +64,7 @@ class Sidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menus = [
+      (Routes.home, 'Dashboard', Icons.dashboard, Icons.dashboard_outlined),
       (Routes.kategori, 'Kategori', Icons.category, Icons.category_outlined),
       (Routes.suplaer, 'Suplaer', Icons.local_shipping, Icons.local_shipping_outlined),
       (Routes.produk, 'Produk', Icons.inventory_2, Icons.inventory_2_outlined),

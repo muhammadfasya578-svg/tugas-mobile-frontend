@@ -154,6 +154,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                     child: Row(
                       children: [
                         _cell(const Text('Kode', style: headStyle), 3),
+                        _cell(const Text('Pelanggan', style: headStyle),3),
                         _cell(const Text('Produk', style: headStyle), 3),
                         _cell(const Text('Jumlah', style: headStyle), 1, align: Alignment.centerRight),
                         _cell(const Text('Total', style: headStyle), 2, align: Alignment.centerRight),
@@ -176,6 +177,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                             ),
                             3,
                           ),
+                          _cell(Text(item.pelangganName ?? '-'), 3),
                           _cell(Text(item.productName ?? '-'), 3),
                           _cell(Text('${item.jumlah ?? 0}'), 1, align: Alignment.centerRight),
                           _cell(Text(_rp(item.totalHarga)), 2, align: Alignment.centerRight),
